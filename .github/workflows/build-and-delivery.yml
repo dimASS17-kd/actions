@@ -17,6 +17,6 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - uses: docker/build-push-action@v6
         with:
-          context: ./backend
+          context: "{{defaultContext}}:backend"
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/my-app:latest
